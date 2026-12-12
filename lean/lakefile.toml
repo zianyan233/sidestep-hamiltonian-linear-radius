@@ -1,0 +1,17 @@
+name = "sidestep_linear_radius"
+version = "0.1.0"
+defaultTargets = ["Linear"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "1ccd71f89cbbd82ae7d097723ce1722ca7b01c33"
+
+[[lean_lib]]
+name = "Join"
+
+[[lean_lib]]
+name = "Radius"
+
+[[lean_lib]]
+name = "Linear"

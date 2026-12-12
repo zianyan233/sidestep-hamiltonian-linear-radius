@@ -1,0 +1,34 @@
+{
+  "status": "SOLVED",
+  "headline": "Sidestep(Hamiltonian Cycle, dist_e, floor(N/60000)) is NP-hard; hence the exponent is 1. The optimal linear coefficient remains open.",
+  "theorems": [
+    "For an old cyclic order with at most t holes on m>4d vertices, joining k>=t+4d universal vertices preserves Hamiltonicity under any d undirected edge edits.",
+    "A Hamiltonian cycle after d edits of the join decodes to an old cyclic order with at most k+2d holes.",
+    "The symmetric (1,2)-TSP gap with A=floor(2137*nu/4), B=ceil(2139*nu/4) transfers to the linear Sidestep radius floor(N/60000)."
+  ],
+  "lean_files": [
+    "lean/Join.lean",
+    "lean/Radius.lean",
+    "lean/Linear.lean"
+  ],
+  "verify_cmd": "bash verification/verify.sh lean",
+  "toolchain": "leanprover/lean4:v4.25.0",
+  "mathlib_commit": "1ccd71f89cbbd82ae7d097723ce1722ca7b01c33",
+  "core": "SidestepLinear.linear_gap",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "proof_scope": "Lean proves the graph reduction (including the edit set, both polarities, and integer thresholds). The standard TSP gap theorem and polynomial-time complexity argument are cited/proved on paper, not axiomatized in Lean.",
+  "proof": "paper/proof.md",
+  "references": [
+    "https://arxiv.org/pdf/1304.6800#page=9",
+    "https://doi.org/10.4230/LIPIcs.ESA.2026.73"
+  ],
+  "exact_checks": {
+    "positive_cycles": 179424,
+    "negative_dp": 12981
+  },
+  "status_scope": "Linear order of growth only; research note, not peer reviewed."
+}

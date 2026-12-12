@@ -1,0 +1,11 @@
+Lean (version 4.25.0, x86_64-unknown-linux-gnu, commit cdd38ac5115bdeec5f609e9126cce00f51ae88b3, Release)
+'SidestepLinear.robust_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.robust_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.join_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.gap_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.radius_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.simple_join' depends on axioms: [propext, Quot.sound]
+'SidestepLinear.linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean checks: PASS
+{"all_labeled_5_vertex_graphs_d1": {"graphs": 1024, "no_exact": 1199, "yes_witnesses": 60714}, "cycle_empty_star_9_vertices_d2": {"graphs": 3, "no_exact": 11782, "yes_witnesses": 118710}}
+Exit code: 0
