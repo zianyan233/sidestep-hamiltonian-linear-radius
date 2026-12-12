@@ -1,5 +1,7 @@
 # Linear-Radius Hardness for Sidestep Hamiltonian Cycle
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120739.svg)](https://doi.org/10.5281/zenodo.25120739)
+
 [![Lean 4](https://img.shields.io/badge/Lean%204-v4.25.0-4B5563)](lean/lean-toolchain)
 
 **Research note.** Under edge-edit distance, Sidestep Hamiltonian Cycle is
