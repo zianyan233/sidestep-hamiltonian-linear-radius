@@ -9,7 +9,8 @@
   "lean_files": [
     "lean/Join.lean",
     "lean/Radius.lean",
-    "lean/Linear.lean"
+    "lean/Linear.lean",
+    "lean/Audit.lean"
   ],
   "verify_cmd": "bash verification/verify.sh lean",
   "toolchain": "leanprover/lean4:v4.25.0",
@@ -30,5 +31,23 @@
     "positive_cycles": 179424,
     "negative_dp": 12981
   },
-  "status_scope": "Linear order of growth only; research note, not peer reviewed."
+  "status_scope": "Linear order of growth only; research note, not peer reviewed.",
+  "audit": "AUDIT.md",
+  "simple_graph_specialization": "SidestepLinear.simple_linear_gap",
+  "upper_bound_audit": {
+    "scope": "An off-by-one in the direct completion step, not a refutation of the upper bound. The repaired algorithm still uses at most floor(N/3) edits.",
+    "lean_theorems": [
+      "SidestepLinear.offset_dichotomy",
+      "SidestepLinear.path_leaves_obstruction"
+    ],
+    "check": "python3 verification/verify_upper.py",
+    "output": "verification/upper-check.json",
+    "all_labeled_graphs_through_six": 33868,
+    "obstruction_examples": 8
+  },
+  "compatibility": {
+    "toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "log": "verification/lean-check-4.33.1.txt"
+  }
 }

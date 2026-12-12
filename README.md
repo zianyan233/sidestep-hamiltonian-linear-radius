@@ -9,6 +9,13 @@ this gives a linear hardness scale. **The optimal coefficient remains open.**
 
 [Paper PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Proof in English](paper/proof.md) · [中文证明](paper/proof.zh-CN.md)
 
+[Audit and integer-budget correction](AUDIT.md) · [Lean specialization](lean/Audit.lean) · [Exact upper-bound checks](verification/upper-check.json)
+
+A rounding issue in the direct path-completion step of the cited upper
+bound can cost one extra edge. The audit gives a counterexample family
+to that step and a repair at the same budget. Neither the upper-bound
+statement nor this note's hardness theorem changes.
+
 ## Why the reduction works
 
 The solver may edit the graph before returning either a Hamiltonian cycle
@@ -30,8 +37,12 @@ only a bounded number of gaps. The two bounds fit inside the explicit
 - [Radius.lean](lean/Radius.lean): exact integer thresholds and rounding.
 - [Linear.lean](lean/Linear.lean): `SidestepLinear.linear_gap` combines
   these results on loopless graphs. The radius uses the **output** order.
+- [Audit.lean](lean/Audit.lean): the literal edge-set symmetric difference,
+  explicit rounded cutoffs, the obstruction family and the endpoint-counting
+  step in the repaired upper bound.
 - [Kernel log](verification/lean-check.txt): exit 0. The main theorem uses
-  only `propext`, `Classical.choice`, and `Quot.sound`.
+  only `propext`, `Classical.choice`, and `Quot.sound`. The same sources
+  also [pass on Lean 4.33.1](verification/lean-check-4.33.1.txt).
 - [Exact Python checks](verification/verify.py): 179,424 explicit positive
   cycles and 12,981 negative instances checked by exact dynamic programming
   or the degree obstruction. Tests use every labeled five-vertex graph
@@ -55,10 +66,11 @@ bash verification/verify.sh lean
 ```
 
 If a prebuilt Mathlib checkout at the [pinned revision](lean/lakefile.toml)
-is available, use `bash verification/verify.sh /path/to/mathlib4` instead.
-The script compiles the three Lean files into a fresh temporary directory,
+is available, use `bash verification/verify.sh "$MATHLIB_DIR"` instead.
+The script compiles the four Lean files into a fresh temporary directory,
 checks the printed axiom lists and runs the Python checks. The finite
-checks alone need only `python3 verification/verify.py`.
+checks alone need only `python3 verification/verify.py` (join) and
+`python3 verification/verify_upper.py` (upper-bound audit).
 
 [Machine-readable result](RESULT.json) · [File checksums](SHA256SUMS)
 

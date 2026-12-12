@@ -16,7 +16,7 @@ Let $H$ have $m\geq3$ vertices. A *hole* of a cyclic listing is a consecutive pa
 
 ## From a symmetric traveling-salesman gap
 
-We use the explicit gap in [Karpinski and Schmied, §8, proof of Theorem 8](https://arxiv.org/pdf/1304.6800#page=9). It is NP-hard to distinguish symmetric $(1,2)$-TSP instances admitting a tour of length at most $(534+\varepsilon')\nu$ from those whose every tour costs at least $(535-\varepsilon')\nu$, for arbitrarily small fixed positive $\varepsilon'$. Here $\nu$ is a positive integer computed in that reduction. We use the weaker gap $\varepsilon'=1/4$. Set
+We use the explicit gap in [Karpinski and Schmied, §8, proof of Theorem 8](https://arxiv.org/pdf/1304.6800#page=9). It is NP-hard to distinguish symmetric $(1,2)$-TSP instances admitting a tour of length at most $(534+\varepsilon')\nu$ from those whose every tour costs at least $(535-\varepsilon')\nu$, for arbitrarily small fixed positive $\varepsilon'$. Here $\nu$ is a positive integer computed in that reduction. For the weaker gap $\varepsilon'=1/4$, take $\varepsilon=\tau=1/8$ in the cited proof. With $w$ original variables, a constant replication makes $3(w+1)+1\leq\tau\nu$, so the YES cost is at most $(534+1/4)\nu$ and the NO cost at least $(535-1/4)\nu$. Set
 
 $$
  A=\left\lfloor\frac{2137\nu}{4}\right\rfloor,\qquad
@@ -40,7 +40,11 @@ $$
 
 The middle inequality follows from $m\leq A\leq2137\nu/4$. For the last one use $6d+1\leq7m/20000$ and $7\cdot1070<20000$.
 
-If the TSP instance is YES, $h(H)\leq t$, so the join lemma guarantees a cycle in every legal output graph. If it is NO, then $h(H)\geq B-m>k+2d$, so the lemma rules out a cycle in every legal output graph. Constructing the join takes $O(m^2)$ time and introduces only linearly many vertices. A single call to the search problem, followed by checking the cycle-or-nil tag, distinguishes the source gap. This proves the theorem. In particular a polynomial-time algorithm at every fixed positive linear coefficient would imply $\mathsf P=\mathsf{NP}$.
+If the TSP instance is YES, $h(H)\leq t$, so the join lemma guarantees a cycle in every legal output graph. If it is NO, then $h(H)\geq B-m>k+2d$, so the lemma rules out a cycle in every legal output graph. Constructing the join takes $O(m^2)$ time and introduces only linearly many vertices. A single call to the search problem, followed by checking the cycle-or-nil tag, distinguishes the source gap. This proves the theorem. In particular, unless $\mathsf P=\mathsf{NP}$, there is no polynomial-time algorithm at any fixed coefficient $0<c\leq 1/60000$, nor at radius $o(N)$. Eventual domination suffices: finitely many exceptional sizes can be solved exactly.
+
+## Integer budget in the cited upper bound
+
+Bonnet's Theorem 2 is valid, but its direct path-completion step needs rounding care: in $K_{1,3}$ a maximal path misses one vertex, so $1<4/3$, yet two additions are necessary. In a connected graph on $N\geq3$ vertices, set $q=\lfloor N/3\rfloor$. Grow a path of $h$ vertices until neither end extends, and complete directly only if $N-h+1\leq q$. Otherwise $h\leq N-q\leq 2q+2$. If the two endpoint-neighbor index sets in Claim 7 intersect, extend via the resulting cycle and repeat. If not, their sizes sum to at most $h-1\leq 2q+1$, so one endpoint can be isolated within budget. This correction is independent of the hardness proof. See the [audit](../AUDIT.md) for the full argument.
 
 ## Scope and sources
 

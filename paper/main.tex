@@ -117,7 +117,10 @@ We use the explicit gap in
 \((534+\varepsilon')\nu\) from those whose every tour costs at least
 \((535-\varepsilon')\nu\), for arbitrarily small fixed positive
 \(\varepsilon'\). Here \(\nu\) is a positive integer computed in that
-reduction. We use the weaker gap \(\varepsilon'=1/4\). Set
+reduction. For the weaker gap \(\varepsilon'=1/4\), take
+\(\varepsilon=\tau=1/8\) in the cited proof. With \(w\) original variables,
+a constant replication makes \(3(w+1)+1\leq\tau\nu\), so the YES cost is at
+most \((534+1/4)\nu\) and the NO cost at least \((535-1/4)\nu\). Set
 
 \[
  A=\left\lfloor\frac{2137\nu}{4}\right\rfloor,\qquad
@@ -154,9 +157,24 @@ a cycle in every legal output graph. If it is NO, then
 output graph. Constructing the join takes \(O(m^2)\) time and introduces
 only linearly many vertices. A single call to the search problem,
 followed by checking the cycle-or-nil tag, distinguishes the source gap.
-This proves the theorem. In particular a polynomial-time algorithm at
-every fixed positive linear coefficient would imply
-\(\mathrm P=\mathrm{NP}\).
+This proves the theorem. In particular, unless \(\mathrm P=\mathrm{NP}\),
+there is no polynomial-time algorithm at any fixed coefficient
+\(0<c\leq 1/60000\), nor at radius \(o(N)\). Eventual domination suffices:
+finitely many exceptional sizes can be solved exactly.
+
+\subsection{Integer budget in the cited upper bound}
+
+Bonnet's Theorem 2 is valid, but its direct path-completion step needs
+rounding care: in \(K_{1,3}\) a maximal path misses one vertex,
+so \(1<4/3\), yet two additions are necessary. In a connected graph
+on \(N\geq3\) vertices, set \(q=\lfloor N/3\rfloor\). Grow a path of \(h\)
+vertices until neither end extends, and complete directly only if
+\(N-h+1\leq q\). Otherwise \(h\leq N-q\leq 2q+2\). If the two endpoint-neighbor
+index sets in Claim 7 intersect, extend via the resulting cycle and repeat.
+If not, their sizes sum to at most \(h-1\leq 2q+1\), so one endpoint can be
+isolated within budget. This correction is independent of the hardness proof.
+See the \href{https://github.com/zianyan233/sidestep-hamiltonian-linear-radius/blob/main/AUDIT.md}{audit}
+for the full argument.
 
 \subsection{Scope and sources}\label{scope-and-sources}
 

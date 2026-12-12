@@ -6,6 +6,12 @@ Lean (version 4.25.0, x86_64-unknown-linux-gnu, commit cdd38ac5115bdeec5f609e912
 'SidestepLinear.radius_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SidestepLinear.simple_join' depends on axioms: [propext, Quot.sound]
 'SidestepLinear.linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.changes_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.simple_linear_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.offset_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.classes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidestepLinear.path_leaves_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 Lean checks: PASS
 {"all_labeled_5_vertex_graphs_d1": {"graphs": 1024, "no_exact": 1199, "yes_witnesses": 60714}, "cycle_empty_star_9_vertices_d2": {"graphs": 3, "no_exact": 11782, "yes_witnesses": 118710}}
+{"all_labeled_through_6": {"completed": 25636, "extensions": 617, "graphs": 33868, "isolated": 1838, "small_or_disconnected": 6394}, "path_with_leaves": [{"N": 4, "budget": 1, "min_additions": 2}, {"N": 5, "budget": 1, "min_additions": 2}, {"N": 7, "budget": 2, "min_additions": 3}, {"N": 8, "budget": 2, "min_additions": 3}, {"N": 10, "budget": 3, "min_additions": 4}, {"N": 11, "budget": 3, "min_additions": 4}, {"N": 13, "budget": 4, "min_additions": 5}, {"N": 14, "budget": 4, "min_additions": 5}]}
 Exit code: 0

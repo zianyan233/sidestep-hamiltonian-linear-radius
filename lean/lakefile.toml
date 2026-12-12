@@ -1,6 +1,6 @@
 name = "sidestep_linear_radius"
 version = "0.1.0"
-defaultTargets = ["Linear"]
+defaultTargets = ["Audit"]
 
 [[require]]
 name = "mathlib"
@@ -15,3 +15,6 @@ name = "Radius"
 
 [[lean_lib]]
 name = "Linear"
+
+[[lean_lib]]
+name = "Audit"
